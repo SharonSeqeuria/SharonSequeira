@@ -100,13 +100,12 @@ Current projects include
 
 ## Connect
 
-LinkedIn *https://www.linkedin.com/in/sharon-sequeira-880219324/*
+<p align="left">
+<a href="https://www.linkedin.com/in/sharon-sequeira-880219324/" target="_blank">
+<img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
+</a>
 
-
-Email: sharon.sequeira2709@gmail.com
-
----
-
-<p align="center">
-<i>"Turning biological questions into computational solutions."</i>
+<a href="sharon.sequeira2709@gmail.com">
+<img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
+</a>
 </p>
