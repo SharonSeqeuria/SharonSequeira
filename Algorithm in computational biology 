@@ -1,0 +1,224 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNziAemsaDVgBrz9FJqS2s0",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/SharonSeqeuria/SharonSequeira/blob/main/Algorithm%20in%20computational%20biology%20\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "YuYV8eyZNWl0",
+        "outputId": "60cb5e3f-a471-4451-ac9b-855d1d85403c"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "DNA Sequence : ATCGATGCGTTATGCGATATGCG\n",
+            "Motif : ATGCG\n",
+            "Motif Found at Positions: [4, 11, 18]\n",
+            "[4, 11, 18]\n"
+          ]
+        }
+      ],
+      "source": [
+        "def brute_force_search(dna, motif):\n",
+        "    positions = []\n",
+        "\n",
+        "    n = len(dna)\n",
+        "    m = len(motif)\n",
+        "\n",
+        "    for i in range(n - m + 1):\n",
+        "        match = True\n",
+        "\n",
+        "        for j in range(m):\n",
+        "            if dna[i + j] != motif[j]:\n",
+        "                match = False\n",
+        "                break\n",
+        "\n",
+        "        if match:\n",
+        "            positions.append(i)\n",
+        "\n",
+        "    return positions\n",
+        "\n",
+        "\n",
+        "dna = \"ATCGATGCGTTATGCGATATGCG\"\n",
+        "motif = \"ATGCG\"\n",
+        "\n",
+        "result = brute_force_search(dna, motif)\n",
+        "\n",
+        "print(\"DNA Sequence :\", dna)\n",
+        "print(\"Motif :\", motif)\n",
+        "print(\"Motif Found at Positions:\", result)\n",
+        "\n",
+        "def compute_lps(pattern):\n",
+        "    lps = [0] * len(pattern)\n",
+        "    length = 0\n",
+        "    i = 1\n",
+        "\n",
+        "    while i < len(pattern):\n",
+        "        if pattern[i] == pattern[length]:\n",
+        "            length += 1\n",
+        "            lps[i] = length\n",
+        "            i += 1\n",
+        "        elif length != 0:\n",
+        "            length = lps[length - 1]\n",
+        "        else:\n",
+        "            lps[i] = 0\n",
+        "            i += 1\n",
+        "\n",
+        "    return lps\n",
+        "\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def brute_force_search(dna, motif):\n",
+        "    positions = []\n",
+        "\n",
+        "    n = len(dna)\n",
+        "    m = len(motif)\n",
+        "\n",
+        "    for i in range(n - m + 1):\n",
+        "        match = True\n",
+        "\n",
+        "        for j in range(m):\n",
+        "            if dna[i + j] != motif[j]:\n",
+        "                match = False\n",
+        "                break\n",
+        "\n",
+        "        if match:\n",
+        "            positions.append(i)\n",
+        "\n",
+        "    return positions\n",
+        "\n",
+        "\n",
+        "dna = \"ATCGATGCGTTATGCGATATGCG\"\n",
+        "motif = \"ATGCG\"\n",
+        "\n",
+        "result = brute_force_search(dna, motif)\n",
+        "\n",
+        "print(\"DNA Sequence :\", dna)\n",
+        "print(\"Motif :\", motif)\n",
+        "print(\"Motif Found at Positions:\", result)\n",
+        "\n",
+        "def compute_lps(pattern):\n",
+        "    lps = [0] * len(pattern)\n",
+        "    length = 0\n",
+        "    i = 1\n",
+        "\n",
+        "    while i < len(pattern):\n",
+        "        if pattern[i] == pattern[length]:\n",
+        "            length += 1\n",
+        "            lps[i] = length\n",
+        "            i += 1\n",
+        "        elif length != 0:\n",
+        "            length = lps[length - 1]\n",
+        "        else:\n",
+        "            lps[i] = 0\n",
+        "            i += 1\n",
+        "\n",
+        "    return lps\n",
+        "\n",
+        "\n",
+        "\n",
+        "def compute_lps(pattern):\n",
+        "    lps = [0] * len(pattern)\n",
+        "    length = 0\n",
+        "    i = 1\n",
+        "\n",
+        "    while i < len(pattern):\n",
+        "        if pattern[i] == pattern[length]:\n",
+        "            length += 1\n",
+        "            lps[i] = length\n",
+        "            i += 1\n",
+        "        elif length != 0:\n",
+        "            length = lps[length - 1]\n",
+        "        else:\n",
+        "            lps[i] = 0\n",
+        "            i += 1\n",
+        "\n",
+        "    return lps\n",
+        "\n",
+        "\n",
+        "def kmp_search(text, pattern):\n",
+        "    lps = compute_lps(pattern)\n",
+        "\n",
+        "    i = 0\n",
+        "    j = 0\n",
+        "\n",
+        "    positions = []\n",
+        "\n",
+        "    while i < len(text):\n",
+        "\n",
+        "        if text[i] == pattern[j]:\n",
+        "            i += 1\n",
+        "            j += 1\n",
+        "\n",
+        "        if j == len(pattern):\n",
+        "            positions.append(i - j)\n",
+        "            j = lps[j - 1]\n",
+        "\n",
+        "        elif i < len(text) and text[i] != pattern[j]:\n",
+        "\n",
+        "            if j != 0:\n",
+        "                j = lps[j - 1]\n",
+        "            else:\n",
+        "                i += 1\n",
+        "\n",
+        "    return positions\n",
+        "\n",
+        "\n",
+        "print(kmp_search(dna, motif))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "OgiARAcLQlRw",
+        "outputId": "e49165ca-5576-41aa-a7b4-e296381db53a"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "DNA Sequence : ATCGATGCGTTATGCGATATGCG\n",
+            "Motif : ATGCG\n",
+            "Motif Found at Positions: [4, 11, 18]\n",
+            "[4, 11, 18]\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
